@@ -1,0 +1,15 @@
+MEKI BANK NO IPHONE
+
+PUBLICAR (uma vez so)
+1. No GitHub, crie um repositorio novo e PUBLICO, por exemplo: meki-bank-iphone
+2. Add file > Upload files > arraste tudo desta pasta (inclusive a pasta icons) > Commit changes
+3. Settings > Pages > Source: Deploy from a branch > Branch: main, pasta / (root) > Save
+4. Espere uns 2 minutos. O endereco sera: https://SEU-USUARIO.github.io/meki-bank-iphone/
+
+INSTALAR NO IPHONE (iOS 17.5 ou mais novo)
+1. Abra o endereco no Safari
+2. Compartilhar > Adicionar a Tela de Inicio > Adicionar
+3. Abra sempre pelo icone, nunca pelo Safari
+
+ATUALIZAR
+Envie os arquivos novos por cima. Os dados de quem ja usa continuam.
