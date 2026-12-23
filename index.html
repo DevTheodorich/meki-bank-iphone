@@ -525,7 +525,7 @@ body[data-v=Painel] .bar .in{max-width:1100px}
     <div class="pstick" id="pStick" aria-live="polite"></div>
     <div class="pgrid" id="pGrid"></div>
     <details class="dob" id="pNum"><summary>Ver os números</summary><div class="pkpi" id="pKpi"></div></details>
-    <div class="pfoot"><button type="button" id="pEdit" aria-pressed="false">Mostrar mais gráficos</button><button type="button" id="pCsv">Exportar para Excel (.csv)</button></div>
+    <div class="pfoot"><button type="button" id="pCsv">Exportar para Excel (.csv)</button></div>
   <details class="dob"><summary>Backup <small>guarde uma cópia</small></summary>
     <div class="bk"><button type="button" id="bkSave">Salvar backup</button><label class="bkin">Restaurar backup<input type="file" id="bkLoad" accept=".json,application/json"></label><button type="button" id="bkReset" class="dang">Apagar tudo e começar do zero</button></div>
     <p class="note">O backup é um arquivo .json. No iPhone, escolha “Salvar em Arquivos”. Guarde uma cópia de vez em quando: se o app for removido, os dados vão junto.</p></details>
@@ -914,8 +914,8 @@ function draw(){
   normCats();pickSel();applyCores();
   for(const v of ["Mes","Quadro","Diario","Metas","Divisao","Painel","Planos"]){$("v"+v).hidden=v!==view;const nb=document.querySelector(`.nav [data-v=${v}]`);if(nb)nb.setAttribute("aria-current",v===view?"page":"false")}
   document.body.classList.toggle("wide",view==="Quadro");document.body.dataset.v=view;
-  $("ttlT").textContent={Mes:"Meki Bank",Quadro:"Quadro",Diario:"Diário",Metas:"Cofrinhos",Divisao:"Divisão",Painel:"Resumo",Planos:"Planejar"}[view];
-  $("msw").style.display=view==="Mes"?"":"none";
+  $("ttlT").textContent={Mes:"Meki Bank",Quadro:"Meses",Diario:"Diário",Metas:"Cofrinhos",Divisao:"Divisão",Painel:"Resumo",Planos:"Planejar"}[view];
+  $("msw").style.display=view==="Mes"||(view==="Painel"&&P.pg==="m")?"":"none";
   if(view==="Mes"){drawMes();drawVhl();drawLeve()}else if(view==="Quadro")drawQuadro();else if(view==="Diario")drawDiario();else if(view==="Metas")drawMetas();else if(view==="Divisao")drawDiv();else if(view==="Planos")drawPlanos();else drawPainel();
 }
 function redraw(){const y=scrollY,bx=$("board").scrollLeft;draw();scrollTo(0,y);$("board").scrollLeft=bx}
@@ -1162,9 +1162,9 @@ document.addEventListener("click",e=>{if(justDragged){e.stopPropagation();e.prev
 /* ---------- eventos ---------- */
 document.querySelector(".nav").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){view=b.dataset.v;draw();scrollTo(0,0)}});
 $("fab").addEventListener("click",openMenu);
-$("mPrev").addEventListener("click",()=>{const k=keys(),i=k.indexOf(sel);if(i>0){sel=k[i-1];draw()}});
-$("mNext").addEventListener("click",()=>{const k=keys(),i=k.indexOf(sel);if(i<k.length-1){sel=k[i+1];draw()}});
-$("mLbl").addEventListener("click",()=>{if(S.months[sel])openSec(sel)});
+$("mPrev").addEventListener("click",()=>{const k=keys(),i=k.indexOf(sel);if(i>0){sel=k[i-1];if(view==="Painel")pMes();draw()}});
+$("mNext").addEventListener("click",()=>{const k=keys(),i=k.indexOf(sel);if(i<k.length-1){sel=k[i+1];if(view==="Painel")pMes();draw()}});
+$("mLbl").addEventListener("click",()=>{if(view==="Painel"){pMes();P.vl=false;pRe();scrollTo(0,0);return}if(S.months[sel])openSec(sel)});
 $("newMonth").addEventListener("click",()=>{if(!S.months[sel]){openNew("m",sel);return}openNew("m",nextKey(sel),sel)});
 function itemClick(e){
   const p=e.target.closest("[data-pay]");
@@ -1552,7 +1552,7 @@ const pAny=()=>Object.values(P.f[P.pg]).some(a=>a.length);
 const pMatch=(x,except)=>Object.entries(P.f[P.pg]).every(([d,a])=>[].concat(except||[]).includes(d)||!a.length||a.includes(x[d]));
 const pGroup=(rows,dim,lab)=>{const o={};for(const x of rows){const g=o[x[dim]]=o[x[dim]]||{k:x[dim],lb:x[lab||dim],v:0,n:0,cat:x.cat};g.v+=x.v;g.n++}return Object.values(o).sort((a,b)=>b.v-a.v)};
 function pLay(){if(!S.painel||typeof S.painel!=="object")S.painel={};const L=S.painel[P.pg]=S.painel[P.pg]||{},ids=PV[P.pg].map(x=>x[0]);
-  if(L.leve!==2){L.leve=2;L.hide=ids.filter(i=>i!=="pz"&&i!=="al"&&!(P.pg==="d"&&i==="ins"));L.order=["pz",...(Array.isArray(L.order)?L.order:[]).filter(x=>x!=="pz")]}L.order=(Array.isArray(L.order)?L.order:[]).filter(x=>ids.includes(x));for(const i of ids)if(!L.order.includes(i))L.order.push(i);return L}
+  if(L.leve!==3){L.leve=3;L.hide=ids.filter(i=>i!=="pz"&&i!=="al"&&!(P.pg==="d"&&i==="ins"));L.order=["pz",...(Array.isArray(L.order)?L.order:[]).filter(x=>x!=="pz")]}L.order=(Array.isArray(L.order)?L.order:[]).filter(x=>ids.includes(x));for(const i of ids)if(!L.order.includes(i))L.order.push(i);return L}
 
 /* dados de cada página */
 const pEnt=k=>S.months[k]?sum(S.months[k].entradas):0;
@@ -1633,9 +1633,9 @@ function pzDados(rows){
     x.a0=a;let b=a;const mx=I.length?Math.max(...I.map(i=>i.v)):1;x.sub=I.map(i=>{const o={...i,a0:b,a1:b+i.v/T*T2,h:i.v/mx};b=o.a1;return o});a+=x.v/T*T2;x.a1=a;x.f=x.v/T;x.h=x.v/L[0].v}
   return L}
 function pzHtml(rows){PZ.G=pzDados(rows);if(PZ.s&&!PZ.G.some(x=>x.k===PZ.s)){PZ.s=null;PZ.z=0}
-  return PZ.G.length?`<p class="pzt" id="pzT" aria-live="polite"></p><div class="pzc"><canvas id="pz" role="img" aria-label="Pizza 3D dos gastos. Da maior para a menor fatia: ${esc(PZ.G.map(x=>x.k).join(", "))}"></canvas><div class="pzb"><button type="button" id="pzIn" aria-label="Aproximar">+</button><button type="button" id="pzOut" aria-label="Afastar">−</button></div></div><div id="pzL"></div>`:`<div class="empty">Nenhum gasto para mostrar aqui ainda. Marque uma conta como paga ou anote no Diário.</div>`}
+  return PZ.G.length?`<p class="pzt" id="pzT" aria-live="polite"></p><div class="pzc"><canvas id="pz" role="img" aria-label="Pizza 3D dos gastos. Da maior para a menor fatia: ${esc(PZ.G.map(x=>x.k).join(", "))}"></canvas><div class="pzb"><button type="button" id="pzIn" aria-label="Aproximar">+</button><button type="button" id="pzOut" aria-label="Afastar">−</button></div></div><div id="pzL"></div>`:`<div class="empty">${P.pg==="m"&&P.real&&P.ctx&&P.ctx.open.length?`Nenhuma conta paga aqui ainda.<br><button type="button" class="pmore" data-preal="0">Ver o que está planejado</button>`:"Nenhum gasto para mostrar aqui ainda. Marque uma conta como paga ou anote no Diário."}</div>`}
 function pzTxt(){const G=PZ.G;if(!$("pzT")||!G.length)return;const s=G.find(x=>x.k===PZ.s);
-  $("pzT").innerHTML=s?`O que tem em <b>${esc(s.k)}</b>`:`Você está gastando mais com <b>${esc(G[0].k)}</b>`;$("pzOut").disabled=!s;$("pzIn").disabled=!!s;
+  $("pzT").innerHTML=s?`O que tem em <b>${esc(s.k)}</b>`:`${P.pg==="m"&&!P.real?"O maior gasto planejado é":"Você está gastando mais com"} <b>${esc(G[0].k)}</b>`;$("pzOut").disabled=!s;$("pzIn").disabled=!!s;
   $("pzL").innerHTML=s?`<div class="pzi">${s.all.slice(0,30).map(i=>`<div${PZ.i===i.k?' class="on"':""}><i class="dot" style="background:${s.css}"></i><span>${esc(i.lb)}${i.n>1?` <small>${i.n} vezes</small>`:""}</span><b class="num">${brl(i.v)}</b></div>`).join("")}</div><p class="pread" style="margin-top:8px">Toque de novo na fatia para voltar.</p><button type="button" class="pmore" data-pz="">Voltar para a pizza inteira</button>`
     :`<div class="pzg">${G.map(x=>`<button type="button" data-pz="${esc(x.k)}"><i class="dot" style="background:${x.css}"></i>${esc(x.k)}</button>`).join("")}</div><p class="pread" style="margin-top:8px">Arraste para girar. Toque numa fatia para ver cada gasto.</p>`}
 function g3Draw(){
@@ -1787,26 +1787,27 @@ function pageD(){
   V.ins=["",I.length?`<ul class="pins">${I.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<div class="empty">${conAll().length?"Nada nesse período com esses filtros.":"Seu Diário ainda está vazio."}</div>`];
   P.rows=rows;return V;
 }
-const pCurOn=()=>P.per.m==="past"&&P.f.m.k.length===1&&P.f.m.k[0]===nowKey;
+const pCurOn=()=>P.um&&P.f.m.k.length===1&&P.f.m.k[0]===sel;
+/* mostra só o mês escolhido no topo; mês que ainda não chegou abre no Planejado, porque nada foi pago */
+function pMes(){const fu=isMK(sel)&&sel>nowKey;P.um=true;P.sel=sel;P.per.m=isMK(sel)&&!fu?"past":"all";P.f.m=pNoF().m;P.f.m.k=[sel];P.real=fu?false:P.ru!==false;P.vl=false;P.n=10;PZ.s=null;PZ.z=0}
 function drawPainel(){
-  if(!P.init){P.init=true;if(S.months[nowKey]||conAll().some(x=>x&&String(x.ts).slice(0,7)===nowKey))P.f.m.k=[nowKey];else if(!keys().some(k=>isMK(k)&&k<=nowKey)&&keys().length){P.per.m="all";P.real=false}}
-  const sc=$("pGrid").querySelector("[data-pscr]"),mx=$("pGrid").querySelector("[data-pmx]"),id=P.pg+P.per[P.pg],mxS=mx?[mx.scrollLeft,mx.scrollTop]:null;if(sc&&P.last)P.sx[P.last]=sc.scrollLeft;
+  if(P.sel!==sel)pMes();{const k=keys(),i=k.indexOf(sel);$("msw").style.display=P.pg==="m"?"":"none";$("mLbl").textContent=nm(sel);$("mPrev").disabled=i<=0;$("mNext").disabled=i<0||i>=k.length-1}
+  const sc=$("pGrid").querySelector("[data-pscr]"),mx=$("pGrid").querySelector("[data-pmx]"),id=P.pg+P.per[P.pg]+(P.pg==="m"&&P.um?sel:""),mxS=mx?[mx.scrollLeft,mx.scrollTop]:null;if(sc&&P.last)P.sx[P.last]=sc.scrollLeft;
   const ae=document.activeElement,fk=ae&&$("vPainel").contains(ae)?["pf","po","pmv","phide","ppg","pper","popen"].filter(a=>ae.dataset[a]!=null).map(a=>`[data-${a}="${CSS.escape(ae.dataset[a])}"]`)[0]:null;
   $("vPainel").style.setProperty("--barh",document.querySelector(".bar").offsetHeight+"px");
   for(const b of $("pTabs").children)b.setAttribute("aria-pressed",b.dataset.ppg===P.pg);
   const yrs=[...new Set(keys().filter(isMK).map(k=>k.slice(0,4)))].sort();
   if(/^\d{4}$/.test(P.per.m)&&!yrs.includes(P.per.m))P.per.m="all";
   const isM=P.pg==="m";$("pReal").hidden=!isM;$("pReal").style.display=isM?"":"none";$("pDiaW").style.display=isM&&P.real?"":"none";setSw($("pDia"),P.dia);for(const b of $("pReal").children)b.setAttribute("aria-pressed",(b.dataset.preal==="1")===P.real);
-  const ps=P.pg==="m"?[["cur","Este mês"],["past","Até agora"],["fut","Daqui pra frente"],["all","Tudo"],...yrs.map(y=>[y,y])]:[["7","7 dias"],["30","30 dias"],["90","90 dias"],["all","Tudo"]];
+  const ps=P.pg==="m"?[["cur",sel===nowKey?"Este mês":nmLong(sel)],["past","Até agora"],["fut","Daqui pra frente"],["all","Tudo"],...yrs.map(y=>[y,y])]:[["7","7 dias"],["30","30 dias"],["90","90 dias"],["all","Tudo"]];
   $("pPer").innerHTML=ps.map(([v,t])=>`<button type="button" data-pper="${v}" aria-pressed="${isM&&pCurOn()?v==="cur":P.per[P.pg]===v}">${t}</button>`).join("");
   P.d3=false;
   const V=P.pg==="m"?pageM():pageD(),L=pLay(),names=Object.fromEntries(PV[P.pg]);
   const ch=Object.entries(P.f[P.pg]).flatMap(([d,a])=>a.map(v=>`<button type="button" class="pchip" data-pf="${esc(d+"|"+v)}" aria-label="Tirar filtro ${esc(pLbl(d,v))}"><span>${esc(pLbl(d,v))}</span>×</button>`));
   $("pStick").hidden=!ch.length||(ch.length===1&&isM&&pCurOn());
   $("pStick").innerHTML=ch.length?`<span class="t num">${brl(pSum(P.rows))}</span><button type="button" class="pchip clr" data-po="clear|1">Limpar</button>${ch.join("")}`:`<span class="h">Toque nos gráficos para filtrar tudo.</span>`;
-  $("pGrid").innerHTML=L.order.filter(i=>P.edit||!L.hide.includes(i)||(i==="lst"&&P.vl)).map((i,n)=>{const off=L.hide.includes(i),[b,h]=V[i];
+  $("pGrid").innerHTML=L.order.filter(i=>P.edit||(!L.hide.includes(i)&&!(i==="al"&&pCurOn()&&sel!==nowKey))||(i==="lst"&&P.vl)).map((i,n)=>{const off=L.hide.includes(i),[b,h]=V[i];
     return `<section class="pv${PWIDE.includes(i)||(P.pg==="m"&&i==="top")?" w2":""}${P.edit&&off?" off":""}"><div class="pvh"${P.edit?' style="margin:0"':""}><h2>${names[i]}</h2>${P.edit?`<div class="o"><button type="button" data-pmv="${i}|-1" aria-label="Subir ${names[i]}"${n?"":" disabled"}>↑</button><button type="button" data-pmv="${i}|1" aria-label="Descer ${names[i]}"${n<L.order.length-1?"":" disabled"}>↓</button><button type="button" data-phide="${i}">${off?"Mostrar":"Esconder"}</button></div>`:b}</div>${P.edit?"":h}</section>`}).join("")||`<div class="empty">Você escondeu todos os gráficos. Toque em “Personalizar resumo” para trazer de volta.</div>`;
-  $("pEdit").textContent=P.edit?"Concluir":"Mostrar mais gráficos";$("pEdit").setAttribute("aria-pressed",P.edit);
   const s2=$("pGrid").querySelector("[data-pscr]"),m2=$("pGrid").querySelector("[data-pmx]");
   if(s2){if(P.sx[id]!=null)s2.scrollLeft=P.sx[id];else{const c=s2.querySelector("[data-now]");if(c)s2.scrollLeft=c.offsetLeft-s2.clientWidth/2}}
   if(m2&&mxS){m2.scrollLeft=mxS[0];m2.scrollTop=mxS[1]}
@@ -1826,12 +1827,12 @@ $("vPainel").addEventListener("click",e=>{
   const q=s=>e.target.closest(s);let b;
   if(b=q("[data-pf]")){const s=b.dataset.pf,i=s.indexOf("|"),d=s.slice(0,i),v=s.slice(i+1),a=P.f[P.pg][d],j=a.indexOf(v);if(j<0)a.push(v);else a.splice(j,1);P.n=10;pRe();return}
   if(b=q("[data-ppg]")){P.vl=false;PZ.s=null;PZ.z=0;P.pg=b.dataset.ppg;P.n=10;pRe();return}
-  if(b=q("[data-pper]")){P.vl=false;PZ.s=null;PZ.z=0;const v=b.dataset.pper;P.per[P.pg]=v==="cur"?"past":v;P.f[P.pg][P.pg==="m"?"k":"b"]=v==="cur"?[nowKey]:[];if(v==="fut")P.real=false;P.n=10;pRe();return}
+  if(b=q("[data-pper]")){P.vl=false;PZ.s=null;PZ.z=0;const v=b.dataset.pper;if(v==="cur"){pMes();pRe();return}if(P.pg==="m"){P.um=false;P.real=P.ru!==false}P.per[P.pg]=v==="cur"?"past":v;P.f[P.pg][P.pg==="m"?"k":"b"]=v==="cur"?[nowKey]:[];if(v==="fut")P.real=false;P.n=10;pRe();return}
   if(b=q("[data-go]")){sel=b.dataset.go;view="Mes";draw();scrollTo(0,0);return}
-  if(b=q("[data-preal]")){P.real=b.dataset.preal==="1";P.f.m.pg=[];P.f.m.tipo=P.f.m.tipo.filter(x=>x!=="Diário");P.f.m.cat=P.f.m.cat.filter(x=>x!=="Diário");P.n=10;pRe();return}
+  if(b=q("[data-preal]")){P.real=P.ru=b.dataset.preal==="1";P.f.m.pg=[];P.f.m.tipo=P.f.m.tipo.filter(x=>x!=="Diário");P.f.m.cat=P.f.m.cat.filter(x=>x!=="Diário");P.n=10;pRe();return}
   if(b=q("[data-pz]")){pzAbre(b.dataset.pz);return}if(q("#pzIn")){pzAbre(pzFrente().k);return}if(q("#pzOut")){pzAbre("");return}
   if(q("#pDia")){P.dia=!P.dia;P.f.m.tipo=P.f.m.tipo.filter(x=>x!=="Diário");P.f.m.cat=P.f.m.cat.filter(x=>x!=="Diário");pRe();return}
-  if(b=q("[data-pgo]")){const g=P.al[+b.dataset.pgo].go;P.real=false;P.per.m=g.per;P.f.m={...pNoF().m,k:[...g.k],pg:g.pg||[],cat:g.cat||[]};P.sort="v";P.n=10;P.vl=true;pRe();const t=$("pGrid").querySelector("[data-popen]");(t?t.closest(".pv"):$("pKpi")).scrollIntoView({block:"start"});scrollBy(0,-150);return}
+  if(b=q("[data-pgo]")){const g=P.al[+b.dataset.pgo].go;P.real=false;P.um=g.k.length===1&&g.k[0]===sel;P.per.m=g.per;P.f.m={...pNoF().m,k:[...g.k],pg:g.pg||[],cat:g.cat||[]};P.sort="v";P.n=10;P.vl=true;pRe();const t=$("pGrid").querySelector("[data-popen]");(t?t.closest(".pv"):$("pKpi")).scrollIntoView({block:"start"});scrollBy(0,-150);return}
   if(b=q("[data-pmv]")){const[i,n]=b.dataset.pmv.split("|"),o=pLay().order,x=o.indexOf(i),y=x+ +n;if(y>=0&&y<o.length){o.splice(x,1);o.splice(y,0,i);save();pRe()}return}
   if(b=q("[data-phide]")){const h=pLay().hide,j=h.indexOf(b.dataset.phide);if(j<0)h.push(b.dataset.phide);else h.splice(j,1);save();pRe();return}
   if(b=q("[data-popen]")){if(P.pg==="m"&&b.dataset.pdia==null){openSheet("d",b.dataset.popen,b.dataset.pk);return}
@@ -1839,7 +1840,6 @@ $("vPainel").addEventListener("click",e=>{
   if(b=q("[data-po]")){const s=b.dataset.po,i=s.indexOf("|"),k=s.slice(0,i),v=s.slice(i+1);
     if(k==="clear")P.vl=false,P.f[P.pg]=pNoF()[P.pg];else if(k==="n")P.n+=30;else if(k==="open")P.open[v]=!P.open[v];else if(k==="don")P.don=v==="1";else P[k]=v;pRe()}
 });
-$("pEdit").addEventListener("click",()=>{P.edit=!P.edit;pRe();if(P.edit)$("pGrid").scrollIntoView({block:"center"})});
 $("pCsv").addEventListener("click",()=>{
   if(!P.rows.length){toast("Não há nada para exportar com esses filtros.");return}
   const c=s=>{s=String(s??"");if(/^[=+\-@]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`},n=v=>v.toFixed(2).replace(".",","),M=P.pg==="m";
@@ -2141,7 +2141,7 @@ setTimeout(()=>{let v=null;try{v=localStorage.getItem("meki-nome-visto")}catch(_
 .bar .rt{gap:10px!important;flex:none}
 .eye,.msw{flex:none}
 .eye{width:44px!important;height:44px!important}
-@media(max-width:560px){body[data-v=Mes] .bar h1 span{display:none}}
+@media(max-width:560px){body[data-v=Mes] .bar h1 span,body[data-v=Painel] .bar h1 span{display:none}}
 @media(max-width:420px){.bar .rt{gap:6px!important}.eye{width:40px!important;height:40px!important}.msw .lb{min-width:62px!important;padding:0 6px!important}.msw button{width:34px!important;height:34px!important}.bar .in{gap:10px!important}}
 .hero{padding-top:14px!important}
 .hero .big{margin:8px 0 18px!important}
