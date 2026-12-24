@@ -1,4 +1,4 @@
-const C="meki-fc0414a6",BASE=["./","index.html","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png"];
+const C="meki-1c2cc532",BASE=["./","index.html","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("meki-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* com internet pega a versão nova; sem internet, ou se o site sair do ar, abre a última guardada */

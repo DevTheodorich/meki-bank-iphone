@@ -129,14 +129,13 @@ body.wide .bar .in{max-width:none}
 </style>
 <section id="vMes">
   <div class="hero">
-    <div class="lvq"><button type="button" data-qa="Diario"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 1-2z"/><path d="M9 8h6M9 12h6"/></svg></i>Diário</button><button type="button" data-qa="Metas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10a8 6 0 0 1 16 0v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 7h6M12 13v.01"/></svg></i>Cofrinhos</button><button type="button" data-qa="Planos"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg></i>Planejar</button></div>
+    <div class="lvq"><button type="button" data-qa="Diario"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 1-2z"/><path d="M9 8h6M9 12h6"/></svg></i>Diário</button><button type="button" data-qa="Metas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10a8 6 0 0 1 16 0v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 7h6M12 13v.01"/></svg></i>Cofrinhos</button><button type="button" data-qa="Parc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3M14 15h3"/></svg></i>Parcelas</button></div>
     <button type="button" class="ola" id="ola"><b id="olaN"></b><span id="olaT"></span></button><div class="lbl" id="hLbl">Sobra do mês</div><div class="big num" id="hSobra">R$ 0</div>
     <div class="io"><div><i class="up">↑</i><span>Entradas<b class="num" id="hEnt">R$ 0</b></span></div><div><i class="dn">↓</i><span>Despesas<b class="num" id="hDes">R$ 0</b></span></div></div>
   </div>
   <div class="mbody">
   <div class="pcard"><div class="r1"><span>Renda comprometida</span><b class="num" id="hPct">0%</b></div><div class="pbar"><s id="pBar" style="width:0"></s></div><p id="pTxt"></p></div>
   <div class="sec"><h2 id="lvT">Falta pagar</h2><div class="list" id="lvProx"></div></div>
-  <button type="button" class="pcgo" id="pcGo" data-qa="Parc"><b>Parcelas</b><small id="pcGoT"></small></button>
   <details class="dob" id="lvTudo"><summary>Ver tudo do mês <small id="lvN"></small></summary>
   <div class="sec"><h2>Essenciais <small id="sEss"></small></h2><div class="list" id="lEss" data-drop="item"></div></div>
   <div class="sec"><h2>Não essenciais <small id="sNao"></small></h2><div class="list" id="lNao" data-drop="item"></div></div>
@@ -317,14 +316,18 @@ body.wide .bar .in{max-width:none}
 .pil{margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--soft);font-size:14px;font-weight:600}.pil p{margin:0 0 8px}.pil div{display:flex;gap:8px}.pil select{flex:1;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px;font-weight:700}.pil button{min-height:46px;border-radius:12px;border:1.5px solid var(--pinkd);background:transparent;color:var(--pinkd);font-weight:800;padding:0 16px}
 </style>
 <style>
-.pcgo{width:100%;display:flex;align-items:center;gap:8px;min-height:58px;margin-top:14px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);text-align:left}.pcgo b{font-weight:800}.pcgo small{margin-left:auto;font-size:13px;font-weight:600;color:var(--mut)}
-.pcgo::after,.pcl>summary::after{content:"";width:9px;height:9px;flex:none;border:solid var(--pinkd);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin-left:4px}
+.pcl>summary::after{content:"";width:9px;height:9px;flex:none;border:solid var(--pinkd);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin-left:4px}
 .pcl{border-top:1px solid var(--line)}.pcl:first-child{border-top:0}
-.pcl>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;min-height:68px;padding:8px 16px 8px 12px;cursor:pointer;list-style:none}.pcl>summary::-webkit-details-marker{display:none}
+.pcl>summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:0 12px;align-items:center;min-height:76px;padding:12px 16px 12px 12px;cursor:pointer;list-style:none}.pcl>summary::-webkit-details-marker{display:none}
 .pcl>summary::after{transform:rotate(45deg) translate(-2px,-2px);margin:0;transition:transform .2s}.pcl[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.pcl .d{font-weight:700;overflow-wrap:anywhere}.pcl .d small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:1px}.pcl .v{font-weight:800}
-.pcl dl{margin:0;padding:2px 16px 14px 32px;display:grid;gap:7px;font-size:14px;font-weight:600}.pcl dl div{display:flex;justify-content:space-between;gap:12px}.pcl dt{color:var(--mut)}.pcl dd{margin:0;font-weight:800;text-align:right}
-#vParc .dob .list{border:0;border-radius:0}#vParc .dob .pcl>summary{padding-left:0;padding-right:2px}#vParc .dob .pcl dl{padding:2px 0 12px 20px}
+.pcl .d{font-weight:700;overflow-wrap:anywhere}.pcl .d small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:1px}.pcl .v{font-weight:800;text-align:right}.pcl .v small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:1px}.pcl .v em{font-style:normal}@media(max-width:350px){.pcl>summary{grid-template-columns:38px minmax(0,1fr) auto auto!important;gap:0 9px!important;padding-right:12px!important}.pcl .pci{width:38px;height:38px;border-radius:12px}.pcl .v em{display:none}}.pcl .d .tp{color:color-mix(in srgb,var(--t) 72%,var(--ink));font-weight:700}
+.pci{width:44px;height:44px;border-radius:14px;background:var(--t);color:#fff;display:grid;place-items:center}.pci svg{width:24px;height:24px}
+.pcl .pg{grid-column:2/4;display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}.pcl .pg i{flex:1;height:7px;border-radius:4px;background:var(--soft);overflow:hidden}.pcl .pg s{display:block;height:100%;border-radius:4px;background:var(--t)}
+.pcm{padding:0 16px 14px 68px}.pcm p{margin:0 0 8px;font-size:14px;font-weight:700}.pcb{border:0;background:none;color:var(--pinkd);font-weight:800;font-size:14px;min-height:40px;padding:0}
+.pcs{display:flex;flex-wrap:wrap;gap:8px}.pcs button{min-height:42px;padding:0 12px 0 5px;border-radius:999px;border:2px solid var(--line);background:transparent;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.pcs button[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}.pct{width:28px;height:28px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center}.pct svg{width:16px;height:16px}
+.pcx{display:flex;gap:3px;height:14px;margin:12px 0 8px}.pcx s{border-radius:4px;min-width:6px}.pcf{margin:0 -8px -6px}.pcf button{width:100%;min-height:42px;border:0;border-radius:12px;background:none;display:flex;align-items:center;gap:10px;padding:0 8px;font-size:14.5px;font-weight:700;color:var(--ink);text-align:left}.pcf button[aria-pressed=true]{background:var(--soft)}.pcf i{width:12px;height:12px;border-radius:4px;flex:none}.pcf b{margin-left:auto;font-weight:800}
+.pcl dl{margin:0;padding:2px 16px 10px 68px;display:grid;gap:7px;font-size:14px;font-weight:600}.pcl dl div{display:flex;justify-content:space-between;gap:12px}.pcl dt{color:var(--mut)}.pcl dd{margin:0;font-weight:800;text-align:right}
+#vParc .dob .list{border:0;border-radius:0}#vParc .dob .pcl>summary{padding-left:0;padding-right:2px}#vParc .dob .pcl dl{padding:2px 0 10px 56px}#vParc .dob .pcm{padding:0 0 12px 56px}
 </style>
 <section id="vParc" hidden><div class="dband" id="pcH"></div><div class="mbody" id="pcB"></div></section>
 <section id="vPlanos" hidden><div class="dband" id="plH"></div><div class="plb" id="plB"></div></section>
@@ -615,7 +618,7 @@ body[data-v=Painel] .bar .in{max-width:1100px}
 </style>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="msheet" role="dialog" aria-modal="true" aria-labelledby="mnT"><div class="grab"></div>
-<div id="mnA"><h3 id="mnT" style="font-size:20px;margin:0 8px 6px">O que você quer adicionar?</h3><div class="mn"><button type="button" data-mn="v" id="mnV" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/></svg></i><span><b>Parte da divisão</b><small>Mais uma fatia da sua renda.</small></span></button><button type="button" data-mn="g"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 1-2z"/><path d="M9 8h6M9 12h6"/></svg></i><span><b>Gasto de hoje</b><small>Lanche, Uber, mercado. Vai para o Diário.</small></span></button><button type="button" data-mn="d"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></i><span><b>Conta do mês</b><small>Aluguel, luz, internet. Paga ou a pagar.</small></span></button><button type="button" data-mn="e"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><span><b>Dinheiro que entrou</b><small>Salário, freela, venda.</small></span></button></div><details class="dob in" id="mnMais"><summary>Mais opções</summary><div class="mn"><button type="button" data-mn="p"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3M14 15h3"/></svg></i><span><b>Compra parcelada</b><small>Lança as parcelas nos meses certos.</small></span></button><button type="button" data-mn="c"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 7h6M12 13v.01"/></svg></i><span><b>Guardar no cofrinho</b><small>Tira para uma meta sua.</small></span></button><button type="button" data-mn="m"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M12 13v5M9.5 15.5h5"/></svg></i><span><b>Novo mês</b><small>Já vem com o que se repete.</small></span></button><button type="button" data-mn="a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg></i><span><b>Planejamento</b><small>Viagem, festa, compra: veja se cabe.</small></span></button></div></details></div>
+<div id="mnA"><h3 id="mnT" style="font-size:20px;margin:0 8px 6px">O que você quer adicionar?</h3><div class="mn"><button type="button" data-mn="v" id="mnV" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/></svg></i><span><b>Parte da divisão</b><small>Mais uma fatia da sua renda.</small></span></button><button type="button" data-mn="g"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 1-2z"/><path d="M9 8h6M9 12h6"/></svg></i><span><b>Gasto de hoje</b><small>Lanche, Uber, mercado. Vai para o Diário.</small></span></button><button type="button" data-mn="d"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></i><span><b>Conta do mês</b><small>Aluguel, luz, internet. Paga ou a pagar.</small></span></button><button type="button" data-mn="e"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><span><b>Dinheiro que entrou</b><small>Salário, freela, venda.</small></span></button></div><details class="dob in" id="mnMais"><summary>Mais opções</summary><div class="mn"><button type="button" data-mn="p"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3M14 15h3"/></svg></i><span><b>Compra parcelada</b><small>Lança as parcelas nos meses certos.</small></span></button><button type="button" data-mn="c"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 7h6M12 13v.01"/></svg></i><span><b>Guardar no cofrinho</b><small>Tira para uma meta sua.</small></span></button><button type="button" data-mn="m"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M12 13v5M9.5 15.5h5"/></svg></i><span><b>Novo mês</b><small>Já vem com o que se repete.</small></span></button></div></details></div>
 <div id="mnB" hidden></div></div>
 <form class="sheet" id="sheet" aria-label="Lançamento">
   <div class="grab"></div>
@@ -624,7 +627,7 @@ body[data-v=Painel] .bar .in{max-width:1100px}
     <div class="amt"><span>R$</span><input id="fV" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-label="Valor"></div>
     <label class="fld">Descrição<input id="fD" autocomplete="off" placeholder="Ex.: Luz, Uber, Salário" maxlength="80"></label>
     <div id="pBox"><div class="fld">O valor acima é<div class="seg" id="pT"><button type="button" data-pt="c" aria-pressed="true">De cada parcela</button><button type="button" data-pt="t" aria-pressed="false">Da compra toda</button></div></div>
-      <div class="two"><label class="fld">Quantas parcelas<input id="pQ" inputmode="numeric" maxlength="3"></label><label class="fld">Começar da parcela<input id="pI" inputmode="numeric" maxlength="3"></label></div></div>
+      <div class="two"><label class="fld">Quantas parcelas<input id="pQ" inputmode="numeric" maxlength="3"></label><label class="fld">Começar da parcela<input id="pI" inputmode="numeric" maxlength="3"></label></div><div class="fld">O que você comprou?<div class="pcs" id="pTy"></div></div></div>
     <div id="gBox"><label class="fld">Quando<input id="gT" type="datetime-local"></label><div class="fld">Categoria<div class="chips" id="gC"></div></div></div>
     <label class="fld" id="fKl"><span id="fKt">Em qual mês</span><select id="fK"></select></label>
     <div id="dOnly">
@@ -797,7 +800,7 @@ function frase(){
   const at=Object.keys(S.months).filter(k=>isMK(k)&&k<nowKey).reduce((n,k)=>n+S.months[k].despesas.filter(x=>!x.pago).length,0);
   if(!Object.keys(S.months).length)return "Toque no + para lançar sua primeira conta.";
   if(at)return `Você tem ${pl(at,"conta","contas")} de meses passados sem marcar como ${at===1?"paga":"pagas"}.`;
-  const p=(Array.isArray(S.planos)?S.planos:[]).filter(x=>x.ini).map(x=>[x.nome,pDays(todayISO(),x.ini)-1]).filter(x=>x[1]>=0&&x[1]<=30).sort((a,b)=>a[1]-b[1])[0];
+  const p=[].filter(x=>x.ini).map(x=>[x.nome,pDays(todayISO(),x.ini)-1]).filter(x=>x[1]>=0&&x[1]<=30).sort((a,b)=>a[1]-b[1])[0];
   if(p)return p[1]===0?`${p[0]} é hoje. Aproveita!`:p[1]===1?`${p[0]} é amanhã!`:`Faltam ${p[1]} dias para ${p[0]}.`;
   if(!c)return `Ainda não tem ${ML[+nowKey.slice(5)-1]} aqui. Quer criar pelo +?`;
   const ab=c.despesas.filter(x=>!x.pago).length,t=totals(c),m=ML[+nowKey.slice(5)-1];
@@ -927,13 +930,13 @@ function draw(){
   document.body.classList.toggle("wide",view==="Quadro");document.body.dataset.v=view;
   $("ttlT").textContent={Mes:"Meki Bank",Quadro:"Meses",Diario:"Diário",Metas:"Cofrinhos",Divisao:"Divisão",Painel:"Resumo",Planos:"Planejar",Parc:"Parcelas"}[view];
   $("msw").style.display=view==="Mes"||(view==="Painel"&&P.pg==="m")?"":"none";
-  if(view==="Mes"){drawMes();drawVhl();drawLeve();drawParcGo()}else if(view==="Quadro")drawQuadro();else if(view==="Diario")drawDiario();else if(view==="Metas")drawMetas();else if(view==="Divisao")drawDiv();else if(view==="Planos")drawPlanos();else if(view==="Parc")drawParc();else drawPainel();
+  if(view==="Mes"){drawMes();drawVhl();drawLeve()}else if(view==="Quadro")drawQuadro();else if(view==="Diario")drawDiario();else if(view==="Metas")drawMetas();else if(view==="Divisao")drawDiv();else if(view==="Planos")drawPlanos();else if(view==="Parc")drawParc();else drawPainel();
 }
 function redraw(){const y=scrollY,bx=$("board").scrollLeft;draw();scrollTo(0,y);$("board").scrollLeft=bx}
 
 /* ---------- painel (lançamento e seção) ---------- */
 const FT={g:["Gasto de hoje","Algo que você já gastou. Fica no Diário.","Anotar gasto"],d:["Conta do mês","Uma despesa de um mês, paga ou a pagar.","Lançar conta"],p:["Compra parcelada","Cada parcela entra no seu mês.","Lançar parcelas"],e:["Dinheiro que entrou","Soma nas entradas do mês.","Lançar entrada"]};
-let sMode="m",gCat="Outros",gMan=false,pTot=false,deMenu=false;
+let pTy="outros",pTm=false,sMode="m",gCat="Outros",gMan=false,pTot=false,deMenu=false;
 function setKind(k){kind=k;const s=k==="s",f=s?null:FT[k];
   if(!s)$("fOk").disabled=false;$("fItem").hidden=s;$("fSec").hidden=!s;$("dOnly").hidden=k!=="d"&&k!=="p";$("pBox").hidden=k!=="p";$("gBox").hidden=k!=="g";$("fKl").hidden=k==="g";
   $("fKt").textContent=k==="p"?"Mês da primeira que vai lançar":"Em qual mês";$("fPt").textContent=k==="p"?"A primeira já está paga":"Já paguei";
@@ -972,6 +975,7 @@ function openSheet(type,id,key){
   if(!S.months[alvo])$("fK").insertAdjacentHTML("afterbegin",`<option value="${alvo}">${esc(nmLong(alvo))}</option>`);$("fK").value=alvo;
   fCat=it.cat||(type==="p"?"Parcelamentos":type==="d"?"Contas Fixas / Compromissos":CATS[0][0]);drawChips();setSw($("fE"),it.ess??true);setSw($("fP"),it.pago??false);setSw($("fR"),false);
   $("pQ").value="";$("pI").value="1";pTot=false;for(const b of $("pT").children)b.setAttribute("aria-pressed",(b.dataset.pt==="t")===pTot);
+  pTy="outros";pTm=false;$("pTy").innerHTML=pcChips(pTy,"data-pty");
   gCat="Outros";gMan=false;$("gT").value=nowLocal();drawGC();
   $("mvSec").hidden=true;setKind(type);show();$("sheet").scrollTop=0;setTimeout(()=>$("fV").focus({preventScroll:true}),300);
 }
@@ -1031,7 +1035,9 @@ $("pT").addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(b)
 for(const i of["fV","pQ","pI"])$(i).addEventListener("input",()=>drawVai());$("fK").addEventListener("change",()=>drawVai());
 $("fR").addEventListener("click",()=>{setSw($("fR"),!isOn($("fR")));drawVai()});
 $("gC").addEventListener("click",e=>{const b=e.target.closest("[data-gc]");if(b){gCat=b.dataset.gc;gMan=true;drawGC()}});
-$("fD").addEventListener("input",()=>{if(kind==="g"&&!gMan){const c=guessCat($("fD").value)||"Outros";if(c!==gCat){gCat=c;drawGC()}}});
+$("pTy").addEventListener("click",e=>{const b=e.target.closest("[data-pty]");if(b){pTy=b.dataset.pty;pTm=true;$("pTy").innerHTML=pcChips(pTy,"data-pty")}});
+$("fD").addEventListener("input",()=>{if(kind==="p"&&!pTm){const t=$("fD").value.trim()?pcTipo($("fD").value):"outros";if(t!==pTy){pTy=t;$("pTy").innerHTML=pcChips(pTy,"data-pty")}}
+  if(kind==="g"&&!gMan){const c=guessCat($("fD").value)||"Outros";if(c!==gCat){gCat=c;drawGC()}}});
 function srcFor(mo){const ks=keys();if(mo){const prev=ks.filter(x=>isMK(x)&&x<mo).sort().pop();if(prev)return prev}return S.months[sel]?sel:ks[ks.length-1]}
 $("sM").addEventListener("change",()=>{$("sFrom").value=srcFor($("sM").value);initPick()});
 function openSec(k){edit=null;deMenu=false;prepSec(k);$("fOk").disabled=false;setKind("s");$("fDel").hidden=!k;$("fDel").textContent="Excluir esta seção";delArm=0;show();setTimeout(()=>$("sN").focus({preventScroll:true}),300)}
@@ -1066,7 +1072,7 @@ $("sheet").addEventListener("submit",e=>{
   const novoM=k=>S.months[k]||(S.months[k]={entradas:[],despesas:[]});
   if(kind==="p"){const o=planoP(),b=pBase(d);if(!o.ok){toast(o.q<2||o.q>120?"Diga em quantas parcelas, de 2 a 120.":"A parcela inicial passa do total.");$(o.q<2||o.q>120?"pQ":"pI").focus();return}
     o.L.forEach((x,i)=>novoM(x.mk).despesas.push({id:uid(),desc:`${b} ${x.n}/${o.q}`,v:x.v,cat:fCat,ess:isOn($("fE")),pago:i===0&&isOn($("fP")),obs:$("fO").value.trim()}));
-    if(view==="Mes")sel=dest;closeSheet();save();redraw();toast(`${b}: ${o.L.length} parcela${o.L.length===1?" lançada":"s lançadas"}.`);return}
+    if(pTm)pcSet(b,pTy);if(view==="Mes")sel=dest;closeSheet();save();redraw();toast(`${b}: ${o.L.length} parcela${o.L.length===1?" lançada":"s lançadas"}.`);return}
   novoM(dest);const rep=kind==="d"&&!edit&&isOn($("fR"))?depois(dest):[];
   const field=kind==="e"?"entradas":"despesas";
   const o=kind==="e"?{desc:d,v}:{desc:d,v,cat:fCat,ess:isOn($("fE")),pago:isOn($("fP")),obs:$("fO").value.trim()};
@@ -1602,7 +1608,7 @@ function pAlerts(){
   }
   const ng=K.filter(k=>isMK(k)&&k>nowKey&&pEnt(k)>0&&pEnt(k)<sum(S.months[k].despesas));
   if(ng.length)add(1,`${pl(ng.length,"mês à frente vai","meses à frente vão")} fechar no vermelho`,ng.slice(0,4).map(k=>`${esc(nm(k))}: faltam ${M(sum(S.months[k].despesas)-pEnt(k))}`).join(" · ")+".",{per:"fut",k:ng},"Ver esses meses");
-  for(const p of Array.isArray(S.planos)?S.planos:[]){const v=plConta(p);if(v.falta>.004&&v.dias!=null&&v.dias>=0&&v.dias<=60)add(v.dias<=15?2:1,`${esc(p.nome)}: faltam ${M(v.falta)}`,`${v.dias===0?"É hoje":v.dias===1?"É amanhã":`É daqui a ${v.dias} dias`}, e esse valor ainda não está guardado nem pago.`)}
+  for(const p of []){const v=plConta(p);if(v.falta>.004&&v.dias!=null&&v.dias>=0&&v.dias<=60)add(v.dias<=15?2:1,`${esc(p.nome)}: faltam ${M(v.falta)}`,`${v.dias===0?"É hoje":v.dias===1?"É amanhã":`É daqui a ${v.dias} dias`}, e esse valor ainda não está guardado nem pago.`)}
   pHot().slice(0,2).forEach(h=>add(1,h[0],h[1]));
   return A.sort((a,b)=>b.lv-a.lv);
 }
@@ -1955,6 +1961,16 @@ $("vPlanos").addEventListener("change",e=>{const id=e.target.dataset.plv2;if(!id
 $("vPlanos").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.plv2){e.preventDefault();const a=[...$("plB").querySelectorAll("[data-plv2]")],n=a[a.indexOf(e.target)+1];if(n)n.focus();else e.target.blur()}});
 $("vPlanos").addEventListener("submit",e=>{if(e.target.id!=="psF")return;e.preventDefault();const t=$("psT").value.trim();if(!t){toast("Escreva o passo.");$("psT").focus();return}plA().ps.push({id:uid(),t,dt:$("psD").value,ok:false});plS();$("psT").focus({preventScroll:true})});
 
+/* ---------- tipo de cada compra parcelada: adivinha pelo nome, e a pessoa pode trocar ---------- */
+const PTY={eletro:["Eletrônicos","celular","#3f7fd9"],casa:["Casa","casa","#2b9a72"],roupa:["Roupas e calçados","roupa","#d9447f"],carro:["Carro e moto","carro","#66718a"],estudo:["Estudo","estudo","#7a4fd6"],viagem:["Viagem","viagem","#128c94"],saude:["Saúde e beleza","saude","#cf3a34"],lazer:["Lazer","game","#d9741a"],presente:["Presentes","presente","#a8842a"],divida:["Empréstimo","investir","#8a5a3c"],outros:["Outros","estrela","#8d8279"]};
+const PTR=[["divida",/emprest|financiam|consorcio|acordo|renegoc|divida|credito pessoal/],["presente",/present|natal|aniversario|alianca/],["viagem",/viage|passage|hotel|pousada|airbnb|aere|cruzeiro|latam|\bgol\b|azul|decolar|\bmala\b/],["saude",/dentist|dente|aparelho|oculos|lente|medic|exame|cirurg|farmac|remedio|terapia|academia|perfum|cosmet|cabelo|tatuag|colchao ortop/],["carro",/carro|moto\b|scooter|pneu|oficina|mecanic|ipva|detran|\bcnh\b|habilita|seguro auto|capacete|bateria/],["estudo",/curso|faculdade|matricula|mensalidade|escola|livro|\bpos\b|ingles|concurso|apostila|certifica/],["eletro",/celular|iphone|galaxy|motorola|xiaomi|notebook|\bpc\b|computador|monitor|teclado|mouse|fone|headset|\btv\b|televis|tablet|ipad|camera|insta360|\bssd\b|placa|memoria|processador|carregador|smartwatch|relogio|impressora|caixa de som|macbook|\bhd\b/],["casa",/geladeira|fogao|micro.?ondas|maquina|lava|sofa|cama|colchao|guarda.?roupa|armario|mesa|cadeira|movel|moveis|ventilador|ar.?condicionado|air ?fryer|panela|reforma|tinta|obra|cortina|liquidificador|aspirador|purificador/],["roupa",/tenis|roupa|camis|calca|sapato|vans|nike|adidas|bota|sandalia|jaqueta|casaco|vestido|bermuda|mochila|bolsa|renner|riachuelo|shein|c&a/],["lazer",/\bjogo|game|playstation|\bps[45]\b|xbox|nintendo|steam|ingresso|show|festival|guitarra|violao|baixo|pedal|amplificador|rock in rio|bicicleta|\bbike/]];
+const pcNorm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const pcGuess=t=>{const n=pcNorm(t),a=PTR.find(x=>x[1].test(n));return a?a[0]:"outros"};
+const pcKey=t=>pcNorm(pBase(t)).replace(/[^a-z0-9]+/g," ").trim()||"-";
+const pcTipo=t=>{const m=S.parcT&&S.parcT[pcKey(t)];return PTY[m]?m:pcGuess(t)};
+const pcSet=(t,k)=>{if(!S.parcT||typeof S.parcT!=="object")S.parcT={};S.parcT[pcKey(t)]=k};
+const pcChips=(cur,at)=>Object.entries(PTY).map(([k,t])=>`<button type="button" ${at}="${k}" aria-pressed="${k===cur}"><span class="pct" style="--t:${t[2]}">${icoSvg(t[1])}</span>${t[0]}</button>`).join("");
+
 /* ---------- parcelas: o que está sendo parcelado e quando acaba ----------
    Cada compra é a mesma descrição com n/N ao longo dos meses. Meses que ainda não existem no app são calculados. */
 const kN=k=>+k.slice(0,4)*12+ +k.slice(5)-1,kK=n=>Math.floor(n/12)+"-"+String(n%12+1).padStart(2,"0"),kL=n=>ML[n%12]+" de "+Math.floor(n/12),kS=n=>MN[n%12]+"/"+String(Math.floor(n/12)).slice(2);
@@ -1969,19 +1985,27 @@ function parcS(){
     const u=c[c.length-1],p=c[0],L=[];let a=p;
     for(let n=1;n<=u.N;n++){const x=c.find(y=>y.n===n);if(x)a=x;const k=x?x.k:a.k+n-a.n;L.push({n,k,v:x?x.v:a.v,pago:x?x.pago:n<p.n||k<hj,tem:!!x})}
     const ab=L.filter(x=>!x.pago),fim=L[L.length-1].k;
-    return{nome:u.nome,cat:u.cat,v:u.v,N:u.N,L,fim,falta:sum(ab),nf:ab.length,pg:u.N-ab.length,late:ab.filter(x=>x.k<hj).length,mes:sum(L.filter(x=>x.k===hj)),on:ab.length>0&&fim>=hj}}).sort((a,b)=>a.fim-b.fim||b.falta-a.falta)}
-const pcL=x=>`<details class="pcl"><summary><span class="dot" style="background:${col(x.cat)}"></span><span class="d">${esc(x.nome)}<small>${x.on?`acaba em ${kS(x.fim)} · ${x.nf===1?"falta 1":"faltam "+x.nf}`:`${x.fim<kN(nowKey)?"acabou em":"quitada, ia até"} ${kS(x.fim)}`}</small></span><span class="v num">${brl(x.v)}</span></summary>
-  <dl><div><dt>Última parcela</dt><dd>${kL(x.fim)}</dd></div><div><dt>Já pagas</dt><dd>${x.pg} de ${x.N}</dd></div>${x.nf?`<div><dt>Falta pagar</dt><dd class="num">${brl(x.falta)}</dd></div>`:""}${x.late?`<div><dt>De meses passados, sem marcar como paga</dt><dd>${x.late}</dd></div>`:""}</dl></details>`;
-function drawParcGo(){const L=parcS().filter(x=>x.on);$("pcGoT").textContent=L.length?`${L.length} compra${L.length===1?"":"s"} · até ${kS(L[L.length-1].fim)}`:"nenhuma em aberto"}
+    return{nome:u.nome,tp:pcTipo(u.nome),id:pcKey(u.nome)+"|"+u.N+"|"+L[L.length-1].k+"|"+u.v,cat:u.cat,v:u.v,N:u.N,L,fim,falta:sum(ab),nf:ab.length,pg:u.N-ab.length,late:ab.filter(x=>x.k<hj).length,mes:sum(L.filter(x=>x.k===hj)),on:ab.length>0&&fim>=hj}}).sort((a,b)=>a.fim-b.fim||b.falta-a.falta)}
+const PC={f:"",o:"",m:false};
+const pcL=x=>{const t=PTY[x.tp],hj=kN(nowKey),op=PC.o===x.id;return `<details class="pcl" data-pcd="${esc(x.id)}" style="--t:${t[2]}"${op?" open":""}><summary><span class="pci">${icoSvg(t[1])}</span><span class="d">${esc(x.nome)}<small class="tp">${t[0]}</small></span><span class="v num">${brl(x.v)}<small>${x.on?`<em>acaba em </em>${kS(x.fim)}`:`${x.fim<hj?"acabou em":"quitada, ia até"} ${kS(x.fim)}`}</small></span>${x.on?`<span class="pg"><i><s style="width:${x.pg/x.N*100}%"></s></i>${x.pg} de ${x.N} pagas</span>`:""}</summary>
+  <dl><div><dt>Última parcela</dt><dd>${kL(x.fim)}</dd></div><div><dt>Já pagas</dt><dd>${x.pg} de ${x.N}</dd></div>${x.nf?`<div><dt>Falta pagar</dt><dd class="num">${brl(x.falta)}</dd></div>`:""}${x.late?`<div><dt>De meses passados, sem marcar como paga</dt><dd>${x.late}</dd></div>`:""}</dl>
+  <div class="pcm">${op&&PC.m?`<p>Que tipo de compra é?</p><div class="pcs">${pcChips(x.tp,"data-pcs")}</div>`:`<button type="button" class="pcb" data-pcm>Mudar o tipo</button>`}</div></details>`};
 function drawParc(){
-  const A=parcS(),L=A.filter(x=>x.on),F=A.filter(x=>!x.on).reverse(),hj=kN(nowKey),nc=L.length,ms=L.reduce((t,x)=>t+x.mes,0),tot=L.reduce((t,x)=>t+sum(x.L),0),fa=L.reduce((t,x)=>t+x.falta,0),pc=tot?(tot-fa)/tot*100:0;
+  const A=parcS(),L=A.filter(x=>x.on),F=A.filter(x=>!x.on).reverse(),nc=L.length,ms=L.reduce((t,x)=>t+x.mes,0),fa=L.reduce((t,x)=>t+x.falta,0),g={};
+  for(const x of L)g[x.tp]=(g[x.tp]||0)+x.falta;const G=Object.entries(g).sort((a,b)=>b[1]-a[1]);if(!g[PC.f])PC.f="";const V=PC.f?L.filter(x=>x.tp===PC.f):L;
   $("pcH").innerHTML=`<div class="lbl">Falta pagar em parcelas</div><div class="big num">${brl(fa)}</div><p>${nc?`${nc} compra${nc===1?"":"s"} · <b class="num">${brl(ms)}</b> neste mês`:"Nenhuma parcela em aberto"}</p>`;
-  $("pcB").innerHTML=(nc?`<div class="pcard"><div class="r1"><span>Tudo acaba em</span><b>${kS(L[nc-1].fim)}</b></div><div class="pbar"><s style="width:${pc}%"></s></div><p>Você já pagou ${Math.floor(pc)}% dessas compras.</p></div>
-    <div class="sec"><h2>O que acaba primeiro <small>valor por mês</small></h2><div class="list">${L.map(pcL).join("")}</div></div>`
+  $("pcB").innerHTML=(nc?`<div class="pcard"><div class="r1"><span>Tudo acaba em</span><b>${kS(L[nc-1].fim)}</b></div><div class="pcx" aria-hidden="true">${G.map(([k,v])=>`<s style="flex:${v} 1 0;background:${PTY[k][2]}"></s>`).join("")}</div>
+    <div class="pcf">${G.map(([k,v])=>`<button type="button" data-pcf="${k}" aria-pressed="${PC.f===k}"><i style="background:${PTY[k][2]}"></i><span>${PTY[k][0]}</span><b class="num">${brl(v)}</b></button>`).join("")}</div></div>
+    <div class="sec"><h2>${PC.f?PTY[PC.f][0]:"O que acaba primeiro"} <small>${PC.f?`<button type="button" class="pcb" data-pcf="${PC.f}">Ver todas</button>`:"valor por mês"}</small></h2><div class="list">${V.map(pcL).join("")}</div></div>`
     :`<div class="pcard"><div class="empty">Quando você lançar uma compra parcelada, ela aparece aqui com o mês em que acaba.</div></div>`)
     +`<button type="button" class="ghost" id="pcA" style="margin-top:14px">+ Compra parcelada</button>`
-    +(F.length?`<details class="dob"><summary>Já acabaram <small>${F.length}</small></summary><div class="list">${F.map(pcL).join("")}</div></details>`:"");
+    +(F.length?`<details class="dob" id="pcFim"${F.some(x=>x.id===PC.o)?" open":""}><summary>Já acabaram <small>${F.length}</small></summary><div class="list">${F.map(pcL).join("")}</div></details>`:"");
 }
+$("vParc").addEventListener("toggle",e=>{const d=e.target.dataset&&e.target.dataset.pcd;if(d==null)return;if(e.target.open){if(PC.o!==d){PC.o=d;PC.m=false}}else if(PC.o===d){PC.o="";PC.m=false}},true);
+$("vParc").addEventListener("click",e=>{const q=s=>e.target.closest(s);let b;
+  if(b=q("[data-pcf]")){PC.f=PC.f===b.dataset.pcf?"":b.dataset.pcf;redraw();return}
+  if(b=q("[data-pcm]")){PC.o=b.closest("[data-pcd]").dataset.pcd;PC.m=true;redraw();return}
+  if(b=q("[data-pcs]")){const x=parcS().find(y=>y.id===b.closest("[data-pcd]").dataset.pcd);if(!x)return;pcSet(x.nome,b.dataset.pcs);PC.m=false;if(PC.f)PC.f="";save();redraw();toast(`${x.nome} agora é ${PTY[b.dataset.pcs][0]}.`)}});
 $("vParc").addEventListener("click",e=>{if(e.target.closest("#pcA"))openSheet("p")});
 
 /* botão voltar do Android */
