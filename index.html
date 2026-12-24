@@ -136,6 +136,7 @@ body.wide .bar .in{max-width:none}
   <div class="mbody">
   <div class="pcard"><div class="r1"><span>Renda comprometida</span><b class="num" id="hPct">0%</b></div><div class="pbar"><s id="pBar" style="width:0"></s></div><p id="pTxt"></p></div>
   <div class="sec"><h2 id="lvT">Falta pagar</h2><div class="list" id="lvProx"></div></div>
+  <button type="button" class="pcgo" id="pcGo" data-qa="Parc"><b>Parcelas</b><small id="pcGoT"></small></button>
   <details class="dob" id="lvTudo"><summary>Ver tudo do mês <small id="lvN"></small></summary>
   <div class="sec"><h2>Essenciais <small id="sEss"></small></h2><div class="list" id="lEss" data-drop="item"></div></div>
   <div class="sec"><h2>Não essenciais <small id="sNao"></small></h2><div class="list" id="lNao" data-drop="item"></div></div>
@@ -315,6 +316,17 @@ body.wide .bar .in{max-width:none}
 .psf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}.psf input{min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;font-weight:600;width:100%}.psf #psT{grid-column:1/-1}.psf button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--pinkd);font-weight:800;padding:0 18px}
 .pil{margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--soft);font-size:14px;font-weight:600}.pil p{margin:0 0 8px}.pil div{display:flex;gap:8px}.pil select{flex:1;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px;font-weight:700}.pil button{min-height:46px;border-radius:12px;border:1.5px solid var(--pinkd);background:transparent;color:var(--pinkd);font-weight:800;padding:0 16px}
 </style>
+<style>
+.pcgo{width:100%;display:flex;align-items:center;gap:8px;min-height:58px;margin-top:14px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);text-align:left}.pcgo b{font-weight:800}.pcgo small{margin-left:auto;font-size:13px;font-weight:600;color:var(--mut)}
+.pcgo::after,.pcl>summary::after{content:"";width:9px;height:9px;flex:none;border:solid var(--pinkd);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin-left:4px}
+.pcl{border-top:1px solid var(--line)}.pcl:first-child{border-top:0}
+.pcl>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;min-height:68px;padding:8px 16px 8px 12px;cursor:pointer;list-style:none}.pcl>summary::-webkit-details-marker{display:none}
+.pcl>summary::after{transform:rotate(45deg) translate(-2px,-2px);margin:0;transition:transform .2s}.pcl[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.pcl .d{font-weight:700;overflow-wrap:anywhere}.pcl .d small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:1px}.pcl .v{font-weight:800}
+.pcl dl{margin:0;padding:2px 16px 14px 32px;display:grid;gap:7px;font-size:14px;font-weight:600}.pcl dl div{display:flex;justify-content:space-between;gap:12px}.pcl dt{color:var(--mut)}.pcl dd{margin:0;font-weight:800;text-align:right}
+#vParc .dob .list{border:0;border-radius:0}#vParc .dob .pcl>summary{padding-left:0;padding-right:2px}#vParc .dob .pcl dl{padding:2px 0 12px 20px}
+</style>
+<section id="vParc" hidden><div class="dband" id="pcH"></div><div class="mbody" id="pcB"></div></section>
 <section id="vPlanos" hidden><div class="dband" id="plH"></div><div class="plb" id="plB"></div></section>
 <section id="vDiario" hidden>
   <div class="dband"><div class="lbl">Consumo de hoje</div><div class="big num" id="dHoje">R$ 0</div><p id="dSem"></p></div>
@@ -911,11 +923,11 @@ function openCofreForm(c){
 let cDelArm=0;
 function draw(){
   normCats();pickSel();applyCores();
-  for(const v of ["Mes","Quadro","Diario","Metas","Divisao","Painel","Planos"]){$("v"+v).hidden=v!==view;const nb=document.querySelector(`.nav [data-v=${v}]`);if(nb)nb.setAttribute("aria-current",v===view?"page":"false")}
+  for(const v of ["Mes","Quadro","Diario","Metas","Divisao","Painel","Planos","Parc"]){$("v"+v).hidden=v!==view;const nb=document.querySelector(`.nav [data-v=${v}]`);if(nb)nb.setAttribute("aria-current",v===view?"page":"false")}
   document.body.classList.toggle("wide",view==="Quadro");document.body.dataset.v=view;
-  $("ttlT").textContent={Mes:"Meki Bank",Quadro:"Meses",Diario:"Diário",Metas:"Cofrinhos",Divisao:"Divisão",Painel:"Resumo",Planos:"Planejar"}[view];
+  $("ttlT").textContent={Mes:"Meki Bank",Quadro:"Meses",Diario:"Diário",Metas:"Cofrinhos",Divisao:"Divisão",Painel:"Resumo",Planos:"Planejar",Parc:"Parcelas"}[view];
   $("msw").style.display=view==="Mes"||(view==="Painel"&&P.pg==="m")?"":"none";
-  if(view==="Mes"){drawMes();drawVhl();drawLeve()}else if(view==="Quadro")drawQuadro();else if(view==="Diario")drawDiario();else if(view==="Metas")drawMetas();else if(view==="Divisao")drawDiv();else if(view==="Planos")drawPlanos();else drawPainel();
+  if(view==="Mes"){drawMes();drawVhl();drawLeve();drawParcGo()}else if(view==="Quadro")drawQuadro();else if(view==="Diario")drawDiario();else if(view==="Metas")drawMetas();else if(view==="Divisao")drawDiv();else if(view==="Planos")drawPlanos();else if(view==="Parc")drawParc();else drawPainel();
 }
 function redraw(){const y=scrollY,bx=$("board").scrollLeft;draw();scrollTo(0,y);$("board").scrollLeft=bx}
 
@@ -1942,6 +1954,35 @@ $("vPlanos").addEventListener("click",e=>{const q=s=>e.target.closest(s);let b;
 $("vPlanos").addEventListener("change",e=>{const id=e.target.dataset.plv2;if(!id)return;const x=plA().it.find(y=>y.id===id),v=Math.abs(num(e.target.value));if(v>1e8){toast("Esse valor parece errado.");return}x.v=v;setTimeout(plS,0)});
 $("vPlanos").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.plv2){e.preventDefault();const a=[...$("plB").querySelectorAll("[data-plv2]")],n=a[a.indexOf(e.target)+1];if(n)n.focus();else e.target.blur()}});
 $("vPlanos").addEventListener("submit",e=>{if(e.target.id!=="psF")return;e.preventDefault();const t=$("psT").value.trim();if(!t){toast("Escreva o passo.");$("psT").focus();return}plA().ps.push({id:uid(),t,dt:$("psD").value,ok:false});plS();$("psT").focus({preventScroll:true})});
+
+/* ---------- parcelas: o que está sendo parcelado e quando acaba ----------
+   Cada compra é a mesma descrição com n/N ao longo dos meses. Meses que ainda não existem no app são calculados. */
+const kN=k=>+k.slice(0,4)*12+ +k.slice(5)-1,kK=n=>Math.floor(n/12)+"-"+String(n%12+1).padStart(2,"0"),kL=n=>ML[n%12]+" de "+Math.floor(n/12),kS=n=>MN[n%12]+"/"+String(Math.floor(n/12)).slice(2);
+function parcS(){
+  const hj=kN(nowKey),I=[],C=[];
+  for(const k in S.months)if(isMK(k))for(const x of S.months[k].despesas||[]){const r=String(x.desc||"").match(/(\d+)\s*\/\s*(\d+)\s*\)?\s*$/);if(!r)continue;const n=+r[1],N=+r[2];if(n<1||N<2||N>120||n>N)continue;const b=pBase(x.desc);I.push({k:kN(k),n,N,v:+x.v||0,pago:!!x.pago,cat:x.cat,nome:b,b:norm2(b)||b})}
+  I.sort((a,b)=>a.k-b.k||a.n-b.n);
+  for(const x of I){const d=c=>{const u=c[c.length-1];return Math.abs(x.n-u.n-(x.k-u.k))*1e9+Math.abs(x.v-u.v)};
+    const c=C.filter(c=>{const u=c[c.length-1];return u.b===x.b&&u.N===x.N&&u.n<x.n&&u.k<x.k}).sort((a,b)=>d(a)-d(b))[0];if(c)c.push(x);else C.push([x])}
+  /* fora de Cartão e Parcelamentos só vale se repetir em outro mês, para "Luz 05/12" não virar parcela */
+  return C.filter(c=>c.length>1||c[0].cat==="Cartão"||c[0].cat==="Parcelamentos").map(c=>{
+    const u=c[c.length-1],p=c[0],L=[];let a=p;
+    for(let n=1;n<=u.N;n++){const x=c.find(y=>y.n===n);if(x)a=x;const k=x?x.k:a.k+n-a.n;L.push({n,k,v:x?x.v:a.v,pago:x?x.pago:n<p.n||k<hj,tem:!!x})}
+    const ab=L.filter(x=>!x.pago),fim=L[L.length-1].k;
+    return{nome:u.nome,cat:u.cat,v:u.v,N:u.N,L,fim,falta:sum(ab),nf:ab.length,pg:u.N-ab.length,late:ab.filter(x=>x.k<hj).length,mes:sum(L.filter(x=>x.k===hj)),on:ab.length>0&&fim>=hj}}).sort((a,b)=>a.fim-b.fim||b.falta-a.falta)}
+const pcL=x=>`<details class="pcl"><summary><span class="dot" style="background:${col(x.cat)}"></span><span class="d">${esc(x.nome)}<small>${x.on?`acaba em ${kS(x.fim)} · ${x.nf===1?"falta 1":"faltam "+x.nf}`:`${x.fim<kN(nowKey)?"acabou em":"quitada, ia até"} ${kS(x.fim)}`}</small></span><span class="v num">${brl(x.v)}</span></summary>
+  <dl><div><dt>Última parcela</dt><dd>${kL(x.fim)}</dd></div><div><dt>Já pagas</dt><dd>${x.pg} de ${x.N}</dd></div>${x.nf?`<div><dt>Falta pagar</dt><dd class="num">${brl(x.falta)}</dd></div>`:""}${x.late?`<div><dt>De meses passados, sem marcar como paga</dt><dd>${x.late}</dd></div>`:""}</dl></details>`;
+function drawParcGo(){const L=parcS().filter(x=>x.on);$("pcGoT").textContent=L.length?`${L.length} compra${L.length===1?"":"s"} · até ${kS(L[L.length-1].fim)}`:"nenhuma em aberto"}
+function drawParc(){
+  const A=parcS(),L=A.filter(x=>x.on),F=A.filter(x=>!x.on).reverse(),hj=kN(nowKey),nc=L.length,ms=L.reduce((t,x)=>t+x.mes,0),tot=L.reduce((t,x)=>t+sum(x.L),0),fa=L.reduce((t,x)=>t+x.falta,0),pc=tot?(tot-fa)/tot*100:0;
+  $("pcH").innerHTML=`<div class="lbl">Falta pagar em parcelas</div><div class="big num">${brl(fa)}</div><p>${nc?`${nc} compra${nc===1?"":"s"} · <b class="num">${brl(ms)}</b> neste mês`:"Nenhuma parcela em aberto"}</p>`;
+  $("pcB").innerHTML=(nc?`<div class="pcard"><div class="r1"><span>Tudo acaba em</span><b>${kS(L[nc-1].fim)}</b></div><div class="pbar"><s style="width:${pc}%"></s></div><p>Você já pagou ${Math.floor(pc)}% dessas compras.</p></div>
+    <div class="sec"><h2>O que acaba primeiro <small>valor por mês</small></h2><div class="list">${L.map(pcL).join("")}</div></div>`
+    :`<div class="pcard"><div class="empty">Quando você lançar uma compra parcelada, ela aparece aqui com o mês em que acaba.</div></div>`)
+    +`<button type="button" class="ghost" id="pcA" style="margin-top:14px">+ Compra parcelada</button>`
+    +(F.length?`<details class="dob"><summary>Já acabaram <small>${F.length}</small></summary><div class="list">${F.map(pcL).join("")}</div></details>`:"");
+}
+$("vParc").addEventListener("click",e=>{if(e.target.closest("#pcA"))openSheet("p")});
 
 /* botão voltar do Android */
 window.androidBack=()=>{
