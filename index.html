@@ -520,7 +520,7 @@ body[data-v=Painel] .bar .in{max-width:1100px}
 <section id="vPainel" hidden>
   <div class="dband"><div class="lbl" id="pbL"></div><div class="big num" id="pbV">R$ 0</div><p id="pbS"></p></div>
   <div class="pbody">
-    <div class="pctl"><div class="seg" id="pTabs" role="group" aria-label="Página do resumo"><button type="button" data-ppg="m">Meses</button><button type="button" data-ppg="d">Diário</button></div><div class="pper" id="pPer" role="group" aria-label="Período"></div><details class="dob in"><summary>Ajustes</summary><div class="seg" id="pReal" role="group" aria-label="O que somar" style="margin-top:8px"><button type="button" data-preal="1">Gasto de verdade</button><button type="button" data-preal="0">Planejado</button></div><div class="sw" id="pDiaW">Somar o que está no Diário<button type="button" role="switch" id="pDia" aria-label="Somar o que está no Diário"></button></div></details></div>
+    <div class="pctl"><div class="seg" id="pTabs" role="group" aria-label="Página do resumo"><button type="button" data-ppg="m">Contas do mês</button><button type="button" data-ppg="d">Diário</button></div><div class="pper" id="pPer" role="group" aria-label="Período"></div><details class="dob in"><summary>Ajustes</summary><div class="seg" id="pReal" role="group" aria-label="O que somar" style="margin-top:8px"><button type="button" data-preal="1">Gasto de verdade</button><button type="button" data-preal="0">Planejado</button></div><div class="sw" id="pDiaW">Somar o que está no Diário<button type="button" role="switch" id="pDia" aria-label="Somar o que está no Diário"></button></div></details></div>
     <div class="pstick" id="pStick" aria-live="polite"></div>
     <div class="pgrid" id="pGrid"></div>
     <details class="dob" id="pNum"><summary>Ver os números</summary><div class="pkpi" id="pKpi"></div></details>
@@ -1536,11 +1536,11 @@ $("vSug").addEventListener("click",e=>{const b=e.target.closest("[data-vsug]");i
    Tocar em qualquer parte de um gráfico filtra todos os outros. Cada gráfico ignora o próprio
    filtro (só esmaece o que não foi escolhido), para dar para somar mais escolhas. */
 const PW=["dom","seg","ter","qua","qui","sex","sáb"],PH=["Madrugada","Manhã","Tarde","Noite"];
-const PV={m:[["pz","Para onde vai o dinheiro"],["al","No que prestar atenção"],["ins","Resumo do que está na tela"],["col","Mês a mês"],["cat","Categorias"],["spl","Tipo de gasto"],["top","Maiores gastos"],["mtx","Matriz categoria × mês"],["lst","Lançamentos"]],
-  d:[["pz","Para onde vai o dinheiro"],["ins","No que prestar atenção"],["col","Gasto no tempo"],["cat","Categorias"],["hm","Dia da semana e horário"],["top","O que mais pesa"],["loc","Lugares"],["lst","Anotações"]]};
+const PV={m:[["pz","Para onde vão as contas"],["al","No que prestar atenção"],["ins","Resumo do que está na tela"],["col","Mês a mês"],["cat","Categorias"],["spl","Tipo de gasto"],["top","Maiores gastos"],["mtx","Matriz categoria × mês"],["lst","Lançamentos"]],
+  d:[["pz","Para onde vai o dia a dia"],["ins","No que prestar atenção"],["col","Gasto no tempo"],["cat","Categorias"],["hm","Dia da semana e horário"],["top","O que mais pesa"],["loc","Lugares"],["lst","Anotações"]]};
 const PWIDE=["pz","al","ins","col","mtx","lst"];
 const pNoF=()=>({m:{k:[],cat:[],tipo:[],pg:[],nome:[]},d:{b:[],cat:[],wh:[],nome:[],loc:[]}});
-const P={pg:"m",real:true,dia:true,init:false,per:{m:"past",d:"30"},f:pNoF(),mode:"es",don:false,sort:"v",n:10,open:{},edit:false,sx:{},ctx:null};
+const P={pg:"m",real:true,dia:false,init:false,per:{m:"past",d:"30"},f:pNoF(),mode:"es",don:false,sort:"v",n:10,open:{},edit:false,sx:{},ctx:null};
 const pSum=(a,f)=>a.reduce((s,x)=>s+(f?f(x):x.v),0);
 const pPct=(a,b)=>b?Math.round(a/b*100)+"%":"0%";
 const pBase=d=>String(d||"").replace(/[\s\-–(]*(?:parcela\s*)?\d+\s*\/\s*\d+\s*\)?\s*$/i,"").trim()||String(d||"");
@@ -1573,7 +1573,7 @@ function pDataM(){
 }
 /* o que merece atenção hoje, sempre pelos números lançados; não depende dos filtros da tela */
 function pAlerts(){
-  const A=[],K=keys(),dia=P.dia?pDiaM():[],add=(lv,t,s,go,b)=>A.push({lv,t,s,go,b}),n3=a=>a.slice(0,3).map(x=>esc(x.nm||x.desc)).join(", ")+(a.length>3?` e mais ${a.length-3}`:""),M=x=>`<span class="num">${brl(x)}</span>`,pl=(n,a,b)=>n+" "+(n===1?a:b);
+  const A=[],K=keys(),dia=pDiaM(),add=(lv,t,s,go,b)=>A.push({lv,t,s,go,b}),n3=a=>a.slice(0,3).map(x=>esc(x.nm||x.desc)).join(", ")+(a.length>3?` e mais ${a.length-3}`:""),M=x=>`<span class="num">${brl(x)}</span>`,pl=(n,a,b)=>n+" "+(n===1?a:b);
   const late=K.filter(k=>isMK(k)&&k<nowKey).flatMap(k=>S.months[k].despesas.filter(x=>!x.pago).map(x=>pRowM(x,k))).sort((a,b)=>b.v-a.v);
   if(late.length)add(2,`${M(pSum(late))} de meses passados sem marcar como pago`,`${pl(late.length,"conta","contas")}: ${n3(late)}. Se já pagou, marque como paga; enquanto isso ela fica fora do gasto de verdade.`,{per:"past",k:[...new Set(late.map(x=>x.k))],pg:["Em aberto"]},"Ver essas contas");
   const c=S.months[nowKey];
@@ -1635,7 +1635,7 @@ function pzDados(rows){
 function pzHtml(rows){PZ.G=pzDados(rows);if(PZ.s&&!PZ.G.some(x=>x.k===PZ.s)){PZ.s=null;PZ.z=0}
   return PZ.G.length?`<p class="pzt" id="pzT" aria-live="polite"></p><div class="pzc"><canvas id="pz" role="img" aria-label="Pizza 3D dos gastos. Da maior para a menor fatia: ${esc(PZ.G.map(x=>x.k).join(", "))}"></canvas><div class="pzb"><button type="button" id="pzIn" aria-label="Aproximar">+</button><button type="button" id="pzOut" aria-label="Afastar">−</button></div></div><div id="pzL"></div>`:`<div class="empty">${P.pg==="m"&&P.real&&P.ctx&&P.ctx.open.length?`Nenhuma conta paga aqui ainda.<br><button type="button" class="pmore" data-preal="0">Ver o que está planejado</button>`:"Nenhum gasto para mostrar aqui ainda. Marque uma conta como paga ou anote no Diário."}</div>`}
 function pzTxt(){const G=PZ.G;if(!$("pzT")||!G.length)return;const s=G.find(x=>x.k===PZ.s);
-  $("pzT").innerHTML=s?`O que tem em <b>${esc(s.k)}</b>`:`${P.pg==="m"&&!P.real?"O maior gasto planejado é":"Você está gastando mais com"} <b>${esc(G[0].k)}</b>`;$("pzOut").disabled=!s;$("pzIn").disabled=!!s;
+  $("pzT").innerHTML=s?`O que tem em <b>${esc(s.k)}</b>`:`${P.pg==="m"&&!P.real?"O que mais pesa é":P.pg==="m"?"O que mais pesou foi":"Você está gastando mais com"} <b>${esc(G[0].k)}</b>`;$("pzOut").disabled=!s;$("pzIn").disabled=!!s;
   $("pzL").innerHTML=s?`<div class="pzi">${s.all.slice(0,30).map(i=>`<div${PZ.i===i.k?' class="on"':""}><i class="dot" style="background:${s.css}"></i><span>${esc(i.lb)}${i.n>1?` <small>${i.n} vezes</small>`:""}</span><b class="num">${brl(i.v)}</b></div>`).join("")}</div><p class="pread" style="margin-top:8px">Toque de novo na fatia para voltar.</p><button type="button" class="pmore" data-pz="">Voltar para a pizza inteira</button>`
     :`<div class="pzg">${G.map(x=>`<button type="button" data-pz="${esc(x.k)}"><i class="dot" style="background:${x.css}"></i>${esc(x.k)}</button>`).join("")}</div><p class="pread" style="margin-top:8px">Arraste para girar. Toque numa fatia para ver cada gasto.</p>`}
 function g3Draw(){
@@ -1726,12 +1726,12 @@ const pSortB=()=>pBtns("sort",[["v","Valor",P.sort==="v"],["t","Data",P.sort==="
 function pageM(){
   const D=pDataM();P.ctx=D;const F=P.f.m,rows=D.all.filter(x=>pMatch(x)),ks=F.k.length?D.ks.filter(k=>F.k.includes(k)):D.ks,R=P.real;
   const df=pHas("cat")||pHas("tipo")||pHas("pg")||pHas("nome"),E=ks.reduce((s,k)=>s+pEnt(k),0),T=pSum(rows),nk=ks.length||1,onde=ks.length===1?"em "+nm(ks[0]):"no período";
-  const inK=x=>ks.includes(x.k),allT=pSum(D.all.filter(inK)),op=pSum(D.open.filter(inK)),dv=pSum(rows.filter(x=>x.cat==="Diário")),n=t=>`<b class="num">${t}</b>`;
-  $("pbL").textContent=(R?"Você gastou ":"Planejado para gastar ")+onde+(df?", com esses filtros":"");$("pbV").textContent=brl(T);
+  const inK=x=>ks.includes(x.k),allT=pSum(D.all.filter(inK)),op=pSum(D.open.filter(inK)),dv=pSum(rows.filter(x=>x.cat==="Diário")),n=t=>`<b class="num">${t}</b>`,dx=R&&!P.dia?pSum(pDiaM().filter(inK)):0;
+  $("pbL").textContent=(R?"Contas pagas ":"Contas ")+onde+(df?", com esses filtros":"");$("pbV").textContent=brl(T);
   $("pbS").innerHTML=R?(dv&&T-dv>0?`${n(brl(T-dv))} em contas pagas + ${n(brl(dv))} do diário`:dv?"tudo do diário":`${rows.length} conta${rows.length===1?"":"s"} marcada${rows.length===1?"":"s"} como paga${rows.length===1?"":"s"}`):`${rows.length} lançamento${rows.length===1?"":"s"}, pagos ou não`;
   const med=v=>ks.length>1?`${brl(v/nk)} por mês`:"";
   $("pKpi").innerHTML=pKp(df?[[R?"Gasto filtrado":"Planejado filtrado",brl(T),`${pPct(T,allT)} do total`],["Peso na renda",E?pPct(T,E):"—",E?`de ${brl(E)}`:"sem entradas"],["Média por mês",brl(T/nk)],["Lançamentos",String(rows.length)]]
-    :R?[["Entrou",brl(E),med(E)],["Falta pagar",brl(op),op?"ainda não saiu":"tudo pago"],["Sobra agora",brl(E-T),"entradas menos o já gasto"],["Sobra pagando tudo",brl(E-T-op),E?`${pPct(T+op,E)} da renda`:"sem entradas"]]
+    :R?[["Entrou",brl(E),med(E)],["Falta pagar",brl(op),op?"ainda não saiu":"tudo pago"],["Sobra agora",brl(E-T-dx),dx?"já tirando o Diário":"entradas menos o já gasto"],["Sobra pagando tudo",brl(E-T-op-dx),E?`${pPct(T+op+dx,E)} da renda`:"sem entradas"]]
     :[["Entradas",brl(E),med(E)],["Já pago",brl(T-op),pPct(T-op,T)+" do planejado"],["Falta pagar",brl(op),pPct(op,T)+" do planejado"],["Sobra prevista",brl(E-T),E?`${pPct(T,E)} da renda`:"sem entradas"]]);
   const V={},AL=pAlerts();P.al=AL;
   V.pz=["",pzHtml(D.all.filter(x=>pMatch(x,"cat")))];
@@ -1789,7 +1789,7 @@ function pageD(){
 }
 const pCurOn=()=>P.um&&P.f.m.k.length===1&&P.f.m.k[0]===sel;
 /* mostra só o mês escolhido no topo; mês que ainda não chegou abre no Planejado, porque nada foi pago */
-function pMes(){const fu=isMK(sel)&&sel>nowKey;P.um=true;P.sel=sel;P.per.m=isMK(sel)&&!fu?"past":"all";P.f.m=pNoF().m;P.f.m.k=[sel];P.real=fu?false:P.ru!==false;P.vl=false;P.n=10;PZ.s=null;PZ.z=0}
+function pMes(){const fu=isMK(sel)&&sel>nowKey;P.um=true;P.sel=sel;P.per.m=isMK(sel)&&!fu?"past":"all";P.f.m=pNoF().m;P.f.m.k=[sel];P.real=fu?false:P.ru!=null?P.ru:!!(S.months[sel]&&S.months[sel].despesas.some(x=>x.pago));P.vl=false;P.n=10;PZ.s=null;PZ.z=0}
 function drawPainel(){
   if(P.sel!==sel)pMes();{const k=keys(),i=k.indexOf(sel);$("msw").style.display=P.pg==="m"?"":"none";$("mLbl").textContent=nm(sel);$("mPrev").disabled=i<=0;$("mNext").disabled=i<0||i>=k.length-1}
   const sc=$("pGrid").querySelector("[data-pscr]"),mx=$("pGrid").querySelector("[data-pmx]"),id=P.pg+P.per[P.pg]+(P.pg==="m"&&P.um?sel:""),mxS=mx?[mx.scrollLeft,mx.scrollTop]:null;if(sc&&P.last)P.sx[P.last]=sc.scrollLeft;
